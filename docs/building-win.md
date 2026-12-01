@@ -1,5 +1,7 @@
 # Build instructions for Windows
 
+> GB Community: this guide is adapted from upstream Telegram Desktop. Use the gb branch, your own API credentials, and verify the output before distribution. GB platform support is not yet independently validated here.
+
 - [Prepare folder](#prepare-folder)
 - [Install third party software](#install-third-party-software)
 - [Choose architecture and initialize terminal](#choose-architecture-and-initialize-terminal)
@@ -51,7 +53,7 @@ Run both `Clone source code and prepare libraries` and `Build the project` secti
 
 In the initialized terminal, go to ***BuildPath*** and run
 
-    git clone --recursive https://github.com/telegramdesktop/tdesktop.git
+    git clone --recursive --branch gb https://github.com/umar-vai/gb-tdesktop.git tdesktop
     tdesktop\Telegram\build\prepare\win.bat
 
 ## Build the project

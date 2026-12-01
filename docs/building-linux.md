@@ -1,5 +1,7 @@
 ## Build instructions for Linux using Docker
 
+> GB Community: this guide is adapted from upstream Telegram Desktop. Use the gb branch, your own API credentials, and verify the output before distribution. GB platform support is not yet independently validated here.
+
 ### Prepare folder
 
 Choose a folder for the future build, for example **/home/user/TBuild**. It will be named ***BuildPath*** in the rest of this document. All commands will be launched from Terminal.
@@ -12,7 +14,7 @@ You will require **api_id** and **api_hash** to access the Telegram API servers.
 
 Install [poetry](https://python-poetry.org), go to ***BuildPath*** and run
 
-    git clone --recursive https://github.com/telegramdesktop/tdesktop.git
+    git clone --recursive --branch gb https://github.com/umar-vai/gb-tdesktop.git tdesktop
     ./tdesktop/Telegram/build/prepare/linux.sh
 
 ### Building the project

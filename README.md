@@ -1,104 +1,42 @@
-# [Telegram Desktop][telegram_desktop] – Official Messenger
+# GB Community
 
-This is the complete source code and the build instructions for the official [Telegram][telegram] messenger desktop client, based on the [Telegram API][telegram_api] and the [MTProto][telegram_proto] secure protocol.
+GB Community is an independently maintained, experimental desktop client derived from [Telegram Desktop](https://github.com/telegramdesktop/tdesktop). It brings messaging, downloads, file transfers and a community workspace into one C++/Qt interface. It is not an official Telegram product, and is not affiliated with or endorsed by Telegram.
 
-[![Version](https://badge.fury.io/gh/telegramdesktop%2Ftdesktop.svg)](https://github.com/telegramdesktop/tdesktop/releases)
-[![Build Status](https://github.com/telegramdesktop/tdesktop/workflows/Windows./badge.svg)](https://github.com/telegramdesktop/tdesktop/actions)
-[![Build Status](https://github.com/telegramdesktop/tdesktop/workflows/MacOS./badge.svg)](https://github.com/telegramdesktop/tdesktop/actions)
-[![Build Status](https://github.com/telegramdesktop/tdesktop/workflows/Linux./badge.svg)](https://github.com/telegramdesktop/tdesktop/actions)
-[![Built with Depot](https://img.shields.io/badge/Built%20with-Depot.dev-46A75A)](https://depot.dev)
+**Development status:** early beta source; the GB version declared in source is 0.2.0. This is not a claim of a published, signed or tested release. The active development branch is [gb](https://github.com/umar-vai/gb-tdesktop/tree/gb); the upstream-oriented dev branch is not the GB feature branch.
 
-[![Preview of Telegram Desktop][preview_image]][preview_image_url]
+## GB-specific work
 
-The source code is published under GPLv3 with OpenSSL exception, the license is available [here][license].
+| Area | Source | Status |
+| --- | --- | --- |
+| Sidebar and workspace | [gb](Telegram/SourceFiles/gb) | Implemented in source |
+| Downloader and download queue | [downloader](Telegram/SourceFiles/gb/downloader) | Implemented in source |
+| Browser integration | [extension](Telegram/Resources/gb/browser_extension) | Experimental; permissions and privacy review required |
+| File transfer interface | [transfers](Telegram/SourceFiles/gb/transfers) | Client integration; requires a compatible transfer engine |
+| Community feed, reactions and Drive | [feed](Telegram/SourceFiles/gb/feed) | Client integration; requires compatible services and Telegram account |
+| GB update client | [updates](Telegram/SourceFiles/gb/updates) | Manifest verification code; release infrastructure must be verified separately |
 
-## Supported systems
+See [architecture and provenance](docs/gb-architecture.md) for source locations, dependencies, limitations and the distinction between upstream and GB work. Features in source are not a guarantee of runtime availability.
 
-The latest version is available for
+## Build from source
 
-* [Windows 7 and above (64 bit)](https://telegram.org/dl/desktop/win64) ([portable](https://telegram.org/dl/desktop/win64_portable))
-* [Windows 7 and above (32 bit)](https://telegram.org/dl/desktop/win) ([portable](https://telegram.org/dl/desktop/win_portable))
-* [macOS 10.13 and above](https://telegram.org/dl/desktop/mac)
-* [Linux static build for 64 bit](https://telegram.org/dl/desktop/linux)
-* [Snap](https://snapcraft.io/telegram-desktop)
-* [Flatpak](https://flathub.org/apps/details/org.telegram.desktop)
+Clone the GB branch and its submodules:
 
-## Old system versions
+```sh
+git clone --recursive --branch gb https://github.com/umar-vai/gb-tdesktop.git tdesktop
+cd tdesktop
+git submodule update --init --recursive
+```
 
-Version **4.9.9** was the last that supports older systems
+Follow the relevant build guide for [Windows](docs/building-win.md), [Linux](docs/building-linux.md) or [macOS](docs/building-mac.md). These are adapted from upstream; a clean GB build on each platform remains to be verified. Use your own [Telegram API credentials](docs/api_credentials.md) and comply with the [Telegram API Terms](https://core.telegram.org/api/terms). Do not publish credentials or account data.
 
-* [macOS 10.12](https://updates.tdesktop.com/tmac/tsetup.4.9.9.dmg)
-* [Linux with glibc < 2.28 static build](https://updates.tdesktop.com/tlinux/tsetup.4.9.9.tar.xz)
+The feed service, transfer daemon, and release publication tooling referenced by the client are not bundled as source in this desktop repository. Verify their availability and licensing before claiming a complete self-hosted or reproducible distribution. No official Telegram download is a GB release. See [GB releases](https://github.com/umar-vai/gb-tdesktop/releases) for any future project-specific assets.
 
-Version **2.4.4** was the last that supports older systems
+## Contributing
 
-* [OS X 10.10 and 10.11](https://updates.tdesktop.com/tosx/tsetup-osx.2.4.4.dmg)
-* [Linux static build for 32 bit](https://updates.tdesktop.com/tlinux32/tsetup32.2.4.4.tar.xz)
+Maintainer: [@umar-vai](https://github.com/umar-vai). Contributions targeting the gb branch are welcome: reproducible bug fixes, accessibility, tests, documentation and privacy improvements. Read [CONTRIBUTING.md](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md) and [security reporting](SECURITY.md).
 
-Version **1.8.15** was the last that supports older systems
+The [roadmap and release gates](docs/gb-roadmap.md) distinguish planned work from delivered features. The [criticality measurement guide](docs/criticality.md) records how to obtain a reproducible OpenSSF measurement without confusing inherited upstream activity with GB's own work.
 
-* [Windows XP and Vista](https://updates.tdesktop.com/tsetup/tsetup.1.8.15.exe) ([portable](https://updates.tdesktop.com/tsetup/tportable.1.8.15.zip))
-* [OS X 10.8 and 10.9](https://updates.tdesktop.com/tmac/tsetup.1.8.15.dmg)
-* [OS X 10.6 and 10.7](https://updates.tdesktop.com/tmac32/tsetup32.1.8.15.dmg)
+## License and attribution
 
-## Third-party
-
-* Qt 6 ([LGPL](http://doc.qt.io/qt-6/lgpl.html)) slightly patched
-* OpenSSL 3.2.1 ([Apache License 2.0](https://openssl-library.org/source/license/apache-license-2.0.txt))
-* WebRTC ([New BSD License](https://github.com/desktop-app/tg_owt/blob/master/LICENSE))
-* zlib ([zlib License](http://www.zlib.net/zlib_license.html))
-* LZMA SDK 9.20 ([public domain](http://www.7-zip.org/sdk.html))
-* liblzma ([public domain](http://tukaani.org/xz/))
-* Google Breakpad ([License](https://chromium.googlesource.com/breakpad/breakpad/+/master/LICENSE))
-* Google Crashpad ([Apache License 2.0](https://chromium.googlesource.com/crashpad/crashpad/+/master/LICENSE))
-* GYP ([BSD License](https://github.com/bnoordhuis/gyp/blob/master/LICENSE))
-* Ninja ([Apache License 2.0](https://github.com/ninja-build/ninja/blob/master/COPYING))
-* OpenAL Soft ([LGPL](https://github.com/kcat/openal-soft/blob/master/COPYING))
-* Opus codec ([BSD License](http://www.opus-codec.org/license/))
-* FFmpeg ([LGPL](https://www.ffmpeg.org/legal.html))
-* Guideline Support Library ([MIT License](https://github.com/Microsoft/GSL/blob/master/LICENSE))
-* Range-v3 ([Boost License](https://github.com/ericniebler/range-v3/blob/master/LICENSE.txt))
-* Open Sans font ([Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html))
-* Vazirmatn font ([SIL Open Font License 1.1](https://github.com/rastikerdar/vazirmatn/blob/master/OFL.txt))
-* Emoji alpha codes ([MIT License](https://github.com/emojione/emojione/blob/master/extras/alpha-codes/LICENSE.md))
-* xxHash ([BSD License](https://github.com/Cyan4973/xxHash/blob/dev/LICENSE))
-* QR Code generator ([MIT License](https://github.com/nayuki/QR-Code-generator#license))
-* CMake ([New BSD License](https://github.com/Kitware/CMake/blob/master/Copyright.txt))
-* Hunspell ([LGPL](https://github.com/hunspell/hunspell/blob/master/COPYING.LESSER))
-* zxcvbn-c ([MIT License](https://github.com/tsyrogit/zxcvbn-c/blob/master/LICENSE.txt))
-* twidget ([BSD 3-Clause License](https://github.com/TelegramMessenger/twidget/blob/main/LICENSE))
-* litehtml ([BSD 3-Clause License](https://github.com/litehtml/litehtml/blob/master/LICENSE))
-* Gumbo ([Apache License 2.0](https://github.com/google/gumbo-parser/blob/master/COPYING))
-* Nova ([Mozilla Public License 2.0](https://github.com/trynova/nova/blob/main/LICENSE.md))
-* FrequencyWords by Hermit Dave ([Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/))
-
-## Build instructions
-
-* [Windows][win]
-* [macOS][mac]
-* [GNU/Linux using Docker][linux]
-
-[//]: # (LINKS)
-[telegram]: https://telegram.org
-[telegram_desktop]: https://desktop.telegram.org
-[telegram_api]: https://core.telegram.org
-[telegram_proto]: https://core.telegram.org/mtproto
-[license]: LICENSE
-[win]: docs/building-win.md
-[mac]: docs/building-mac.md
-[linux]: docs/building-linux.md
-[preview_image]: https://github.com/telegramdesktop/tdesktop/blob/dev/docs/assets/preview.png "Preview of Telegram Desktop"
-[preview_image_url]: https://raw.githubusercontent.com/telegramdesktop/tdesktop/dev/docs/assets/preview.png
-
-## Thanks to
-
-<a href="https://depot.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://depot.dev/assets/brand/1693758816/depot-logo-horizontal-on-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://depot.dev/assets/brand/1693758816/depot-logo-horizontal-on-light.svg">
-    <img alt="Depot" src="https://depot.dev/assets/brand/1693758816/depot-logo-horizontal-on-light.svg" width="150">
-  </picture>
-</a>
-
-CI infrastructure sponsored by [Depot](https://depot.dev) — fast GitHub Actions runners.
-
+The desktop source retains the [GNU GPL v3 license](LICENSE), upstream [legal notices and OpenSSL exception](LEGAL), and third-party notices. Original Telegram Desktop authors retain their copyright; GB modifications are maintained separately. See the [original upstream README](UPSTREAM_README.md) for upstream acknowledgments and third-party dependencies. The inherited license and notices must accompany distributions. Other components and services require their own license review.
